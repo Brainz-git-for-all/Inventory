@@ -1,0 +1,54 @@
+# =====================
+# Backend (Spring Boot / Maven)
+# =====================
+Backend/Inventory/target/
+Backend/Inventory/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# =====================
+# Frontend (Node / React / Vue / Angular)
+# =====================
+Frontend/node_modules/
+Frontend/.next/
+Frontend/dist/
+Frontend/build/
+Frontend/.nuxt/
+Frontend/.output/
+Frontend/.env
+Frontend/.env.local
+Frontend/.env.*.local
+
+# =====================
+# General
+# =====================
+.vscode/
+HELP.md
+*.log
+.DS_Store
+Thumbs.db
