@@ -1,48 +1,42 @@
 package com.example.demo.inventory.User;
 
-
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("api/user")
-@CrossOrigin("*")
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
 public class UserController {
 
-	private final UserService userService;
+    private final UserService userService;
 
-	public UserController(UserService userService) {
-		this.userService = userService;
-	}
+    @PostMapping
+    public ResponseEntity<User> createUser(@RequestBody User user) {
+        return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
+    }
 
-	// Create user
-	@PostMapping
-	public User createUser(@RequestBody User user) {
-		return userService.createUser(user);
-	}
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUserById(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
 
-	// Get user by id
-	@GetMapping("/{id}")
-	public User getUserById(@PathVariable Long id) {
-		return userService.getUserById(id);
-	}
+    @GetMapping
+    public ResponseEntity<List<User>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
 
-	// Get all users
-	@GetMapping
-	public java.util.List<User> getAllUsers() {
-		return userService.getAllUsers();
-	}
+    @PutMapping("/{id}")
+    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
+        return ResponseEntity.ok(userService.updateUser(id, user));
+    }
 
-	// Update user
-	@PutMapping("/{id}")
-	public User updateUser(@PathVariable Long id,
-						   @RequestBody User user) {
-		return userService.updateUser(id, user);
-	}
-
-	// Delete user
-	@DeleteMapping("/{id}")
-	public void deleteUser(@PathVariable Long id) {
-		userService.deleteUser(id);
-	}
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
 }

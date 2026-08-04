@@ -1,23 +1,24 @@
 package com.example.demo.inventory.Products;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.demo.inventory.Exceptions.ResourceNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class ProductService {
 
-    @Autowired
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
-    public Optional<Product> getProductById(Long id) {
-        return productRepository.findById(id);
+    public Product getProductById(Long id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
     }
 
     public Product saveProduct(Product product) {
@@ -25,22 +26,22 @@ public class ProductService {
     }
 
     public Product updateProduct(Long id, Product productDetails) {
-        Optional<Product> optionalProduct = productRepository.findById(id);
-        if (optionalProduct.isPresent()) {
-            Product existingProduct = optionalProduct.get();
-            existingProduct.setName(productDetails.getName());
-            existingProduct.setQuantity(productDetails.getQuantity());
-            existingProduct.setQuantitySold(productDetails.getQuantitySold());
-            existingProduct.setSellingPrice(productDetails.getSellingPrice());
-            existingProduct.setCostPrice(productDetails.getCostPrice());
-            existingProduct.setSize(productDetails.getSize());
-            existingProduct.setConsignment(productDetails.getConsignment()); // Make sure to handle consignment updates if needed
-            return productRepository.save(existingProduct);
-        }
-        return null;
+        Product existing = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
+        existing.setName(productDetails.getName());
+        existing.setQuantity(productDetails.getQuantity());
+        existing.setQuantitySold(productDetails.getQuantitySold());
+        existing.setSellingPrice(productDetails.getSellingPrice());
+        existing.setCostPrice(productDetails.getCostPrice());
+        existing.setSize(productDetails.getSize());
+        existing.setConsignment(productDetails.getConsignment());
+        return productRepository.save(existing);
     }
 
     public void deleteProduct(Long id) {
+        if (!productRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Product not found with id: " + id);
+        }
         productRepository.deleteById(id);
     }
 }
